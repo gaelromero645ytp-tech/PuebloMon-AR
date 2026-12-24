@@ -1,0 +1,7 @@
+PUEBLOMON AR - PROTOTIPO AMPLIADO
+Compatibilidad prevista: teléfonos y tablets Android (Redmi/Xiaomi, Samsung, Motorola y otros) con navegador Android moderno. No se ha probado en todos los modelos.
+Incluye: menú basado en las imágenes del usuario, nombre configurable, 39 criaturas de muestra, colección local, cámara, probabilidades 70% básico / 24% normal / 6% épico, +10 monedas al capturar, 1 diamante al capturar un épico, regalo diario de 20 monedas, tienda de muestra y mapa kawaii ilustrativo de Chocamán + San José Neria.
+Sin anuncios y sin compras con dinero real.
+Conexión: la primera descarga necesita internet. El service worker guarda los archivos principales para uso posterior sin conexión cuando se instala/abre desde HTTPS. La cámara necesita HTTPS o localhost y permiso. La ubicación GPS real todavía no está integrada.
+Mapa: no contiene todavía las calles exactas ni ubicaciones GPS reales; es una maqueta.
+Instalación: es una web app/PWA de prueba, NO un APK. Para crear un APK hace falta un paso adicional de empaquetado y pruebas en Android.

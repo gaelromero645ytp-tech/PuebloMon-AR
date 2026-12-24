@@ -1,0 +1,53 @@
+<!doctype html><html lang="es"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#3623a8"><title>PuebloMon AR</title><link rel="manifest" href="manifest.webmanifest">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,Arial;background:linear-gradient(160deg,#d8f4ff,#f9dff2,#e6dcff);color:#352d68}
+main{max-width:760px;margin:auto;padding:10px 12px 28px}.screen{background:#ffffffdf;border:2px solid white;border-radius:22px;padding:14px;margin:10px 0;box-shadow:0 7px 20px #35236b20}
+.hidden{display:none!important}.hero{position:relative;width:100%;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:#3e54c9}.hero img{width:100%;height:100%;object-fit:cover;display:block}
+.hotspot{position:absolute;background:transparent;border:0;box-shadow:none;border-radius:24px;padding:0}
+#arHot{left:34%;top:40%;width:34%;height:19%}#collectionHot{left:35%;top:60%;width:33%;height:17%}#mapHot{left:35%;top:78%;width:33%;height:17%}
+button{border:0;border-radius:16px;padding:12px 16px;background:linear-gradient(135deg,#9879f5,#5c59d6);color:white;font-weight:850;font-size:15px;box-shadow:0 4px 0 #4b429d}
+.light{background:#eee8ff;color:#51469c;box-shadow:0 4px 0 #c8bdf0}.pink{background:linear-gradient(135deg,#ff9fc5,#ec68a1);box-shadow:0 4px 0 #b94e80}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+#mapCanvas{height:360px;border-radius:18px;position:relative;overflow:hidden;background:linear-gradient(145deg,#bdebbd,#d7efc4 55%,#a9dfb6);border:3px solid white}
+.road{position:absolute;height:18px;background:#fff0d2;border:3px solid #e5cba4;border-radius:30px}
+.pin{position:absolute;border-radius:50%;background:#ff9bc7;border:2px solid white;padding:8px;font-size:21px}
+#cameraBox{height:360px;position:relative;background:linear-gradient(#86d5f0,#d4edc9);border-radius:18px;overflow:hidden}
+video{width:100%;height:100%;object-fit:cover}.found{position:absolute;bottom:8px;left:8px;right:8px;background:#fffffff0;border-radius:16px;text-align:center;padding:8px}
+.found img{width:100px;height:100px}.album{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}.mon{background:#f3edff;border-radius:14px;padding:6px;text-align:center;font-size:11px;font-weight:800}.mon img{width:100%;max-width:70px}
+input{width:100%;padding:12px;border:2px solid #d6cdf8;border-radius:12px;font-size:16px}
+small,.note{font-size:12px;opacity:.75}h2{margin:5px 0 10px}
+</style></head><body><main>
+<section class="screen" id="home">
+<div class="hero"><img src="assets/menu-reference.png" alt="Pantalla principal de PuebloMon AR">
+<button class="hotspot" id="arHot" aria-label="Modo AR" onclick="show('ar')"></button>
+<button class="hotspot" id="collectionHot" aria-label="Mi colección" onclick="show('collection')"></button>
+<button class="hotspot" id="mapHot" aria-label="Mapa" onclick="show('map')"></button></div>
+<div class="row" style="margin-top:10px"><b>👤 <span id="playerLabel">Explorador</span></b><b>⭐ Nivel <span id="level">1</span></b><b>🪙 <span id="coins">0</span></b><b>💎 <span id="gems">0</span></b></div>
+<div style="margin-top:10px"><input id="playerInput" maxlength="18" placeholder="Escribe tu nombre de jugador"><button style="margin-top:8px" onclick="saveName()">Guardar nombre</button></div>
+<div class="row" style="margin-top:10px"><button class="light" onclick="show('shop')">🛍️ Tienda</button><button class="light" onclick="daily()">🎁 Recompensa diaria</button><button class="light" onclick="show('settings')">⚙️ Ajustes</button></div>
+<p class="note">Sin anuncios. Tu progreso se guarda en este dispositivo.</p></section>
+<section class="screen hidden" id="ar"><h2>📷 Modo AR</h2><p class="note">Activa la cámara para ver tu entorno. Explora acompañado, en zonas públicas y sin mirar la pantalla mientras caminas.</p><div id="cameraBox"><video id="video" autoplay playsinline class="hidden"></video><div id="camStart" style="position:absolute;inset:0;display:grid;place-items:center;text-align:center">📷<br><button onclick="startCamera()">Activar cámara</button></div><div id="found" class="found hidden"></div></div><div class="row" style="margin-top:10px"><button onclick="findMonster()">🔎 Buscar monstruito</button><button class="light" onclick="stopCamera();show('home')">Volver</button></div></section>
+<section class="screen hidden" id="collection"><h2>🎒 Mi colección</h2><p id="count">0 de 39 encontrados</p><div id="album" class="album"></div><button class="light" style="margin-top:12px" onclick="show('home')">Volver</button></section>
+<section class="screen hidden" id="map"><h2>🗺️ Chocamán + San José Neria</h2><p class="note">Mapa kawaii de muestra. Las calles exactas y los puntos GPS aún deben conectarse a datos cartográficos.</p><div id="mapCanvas"><span style="position:absolute;top:12px;left:12px;background:#fffde8;padding:7px;border-radius:10px;font-weight:900">CHOCAMÁN 💜</span><span style="position:absolute;bottom:12px;right:12px;background:#fffde8;padding:7px;border-radius:10px;font-weight:900">SAN JOSÉ NERIA 🌳</span><div class="road" style="width:120%;top:44%;left:-10%;transform:rotate(-20deg)"></div><div class="road" style="width:120%;top:66%;left:-10%;transform:rotate(17deg)"></div><div class="road" style="width:18px;height:120%;top:-10%;left:42%;transform:rotate(12deg)"></div><div class="pin" style="top:23%;left:23%">👾</div><div class="pin" style="top:52%;left:55%">👾</div><div class="pin" style="top:78%;left:28%">✨</div></div><button class="light" style="margin-top:12px" onclick="show('home')">Volver</button></section>
+<section class="screen hidden" id="shop"><h2>🛍️ Tienda</h2><p>Usa tus monedas para comprar accesorios de muestra.</p><div class="row"><button onclick="buy(30,'🎀')">🎀 Lazo · 30 🪙</button><button onclick="buy(50,'⭐')">⭐ Estrella · 50 🪙</button></div><p class="note">Los diamantes aparecen como contador de demostración; todavía no hay compras con dinero real.</p><button class="light" onclick="show('home')">Volver</button></section>
+<section class="screen hidden" id="settings"><h2>⚙️ Ajustes</h2><p>Dispositivo: Android con navegador compatible.</p><p>Publicidad: desactivada; este prototipo no incluye anuncios.</p><p>Datos móviles: el contenido descargado puede abrirse sin conexión después de instalar/guardar la app web, pero cámara y ubicación dependen de permisos y del navegador. La primera descarga requiere internet.</p><button class="light" onclick="show('home')">Volver</button></section>
+</main>
+<script>
+const names=["Azulín","Chispín","Brotito","Mora","Solecito","Aqualín","Foguito","Nubecito","Estrella","Menta","Canela","Copito","Coral","Rocío","Lunita","Pompón","Rayo","Flora","Néctar","Panda","Nieve","Cactus","Dulce","Galletín","Arcoíris","Lava","Fantasmín","Piñita","Gema","Trébol","Marino","Fresita","Galaxio","Angelito","Murci","Florín","Cometa","Osito","Cristal"];
+const rarity=i=>i<27?"Básico":i<36?"Normal":"Épico";
+let caught=JSON.parse(localStorage.getItem("pmCaught")||"[]"),coins=+(localStorage.getItem("pmCoins")||0),gems=+(localStorage.getItem("pmGems")||0),player=localStorage.getItem("pmName")||"Explorador",stream=null;
+const img=i=>"assets/monsters/monster-"+String(i+1).padStart(2,"0")+".svg";
+function show(id){["home","ar","collection","map","shop","settings"].forEach(x=>document.getElementById(x).classList.toggle("hidden",x!==id));render()}
+function render(){document.getElementById("coins").textContent=coins;document.getElementById("gems").textContent=gems;document.getElementById("playerLabel").textContent=player;document.getElementById("level").textContent=1+Math.floor(caught.length/5);document.getElementById("count").textContent=caught.length+" de 39 encontrados";document.getElementById("album").innerHTML=names.map((n,i)=>`<div class="mon">${caught.includes(i)?`<img src="${img(i)}"><br>${n}<br>${rarity(i)}`:"❔<br>Sin encontrar"}</div>`).join("")}
+function saveName(){let v=document.getElementById("playerInput").value.trim();if(v){player=v;localStorage.setItem("pmName",v);render();alert("¡Nombre guardado!")}}
+async function startCamera(){try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:"environment"},audio:false});let v=document.getElementById("video");v.srcObject=stream;v.classList.remove("hidden");document.getElementById("camStart").classList.add("hidden")}catch(e){alert("La cámara necesita HTTPS o localhost y permiso del navegador.")}}
+function stopCamera(){if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}}
+function findMonster(){let r=Math.random(),i=r<.70?Math.floor(Math.random()*27):r<.94?27+Math.floor(Math.random()*9):36+Math.floor(Math.random()*3);document.getElementById("found").innerHTML=`<img src="${img(i)}"><br><b>¡Apareció ${names[i]}!</b><br>${rarity(i)}<br><button onclick="catchIt(${i})">¡Coleccionar!</button>`;document.getElementById("found").classList.remove("hidden")}
+function catchIt(i){if(!caught.includes(i)){caught.push(i);coins+=10;if(i>=36)gems+=1;localStorage.setItem("pmCaught",JSON.stringify(caught));localStorage.setItem("pmCoins",coins);localStorage.setItem("pmGems",gems);render();document.getElementById("found").innerHTML=`🎉 ¡${names[i]} se unió a tu colección! +10 monedas${i>=36?" y 1 diamante":""}`}else document.getElementById("found").innerHTML="¡Ya lo tienes! Busca otro."}
+function buy(cost,item){if(coins>=cost){coins-=cost;localStorage.setItem("pmCoins",coins);render();alert("¡Compraste "+item+"!")}else alert("Todavía necesitas más monedas.")}
+function daily(){let today=new Date().toDateString(),last=localStorage.getItem("pmDaily");if(last===today){alert("Ya reclamaste tu regalo de hoy.");return}coins+=20;localStorage.setItem("pmCoins",coins);localStorage.setItem("pmDaily",today);render();alert("¡Ganaste 20 monedas!")}
+render();
+if("serviceWorker" in navigator && location.protocol!=="file:"){navigator.serviceWorker.register("./sw.js").catch(()=>{})}
+</script></body></html>
